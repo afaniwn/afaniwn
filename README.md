@@ -1,39 +1,70 @@
 <div align="center">
 
-# Hai, aku Afanin! 👋
+  <!-- Custom Header Banner (Palet devlogfanin.web.id) -->
+  <img src="./banner.svg" alt="Afanin Musfida Banner" width="100%" />
 
-### ★ Frontend Developer ★
+  <br/><br/>
 
-[![Devlog](https://img.shields.io/badge/Devlog-devlogfanin.web.id-C6FF00?style=for-the-badge&logo=googlechrome&logoColor=black)](https://www.devlogfanin.web.id)
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/afaniwn)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/afanin-musfida-414833317)
-[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:afaninmusfida1@gmail.com)
-
-![Profile Views](https://komarev.com/ghpvc/?username=afaniwn&style=flat-square&color=blue)
+  <!-- Action Links (Neobrutalism Indigo & Neon Lime) -->
+  <a href="https://www.devlogfanin.web.id"><img src="https://img.shields.io/badge/Devlog-devlogfanin.web.id-C8F902?style=for-the-badge&logo=googlechrome&logoColor=111111" /></a>
+  <a href="https://www.linkedin.com/in/afanin-musfida-414833317"><img src="https://img.shields.io/badge/LinkedIn-Connect-4334C8?style=for-the-badge&logo=linkedin&logoColor=FFFFFF" /></a>
+  <a href="https://github.com/afaniwn?tab=repositories"><img src="https://img.shields.io/badge/GitHub-Repositories-4334C8?style=for-the-badge&logo=github&logoColor=FFFFFF" /></a>
+  <a href="https://www.instagram.com/afaniwn"><img src="https://img.shields.io/badge/Instagram-%40afaniwn-4334C8?style=for-the-badge&logo=instagram&logoColor=FFFFFF" /></a>
+  <a href="mailto:afaninmusfida1@gmail.com"><img src="https://img.shields.io/badge/Email-Say%20Hi!-C8F902?style=for-the-badge&logo=gmail&logoColor=111111" /></a>
 
 </div>
 
 ---
 
-## 👩‍💻 Tentang Aku
+### ✦ About Me
 
-- 🎓 Mahasiswa **Teknik Informatika, Politeknik Negeri Semarang** *(2025 – Sekarang)*
-- 💼 **Co-Founder & CTO** di PT Yhoiki Digital Nusantara
-- 🎨 Fokus di **Frontend**, **UI/UX**, **Mobile (Flutter)**, dan **AR/VR**
-- ✍️ Dokumentasi perjalanan ngoding di **[devlogfanin.web.id](https://www.devlogfanin.web.id)**
+Halo, saya **Afanin Musfida** — seorang **Frontend Developer** yang menyukai animasi yang halus dan arsitektur kode yang rapi.
+
+Fokus membangun antarmuka web yang responsif, aplikasi mobile lintas platform, serta pengalaman interaktif berbasis 3D/AR/VR. Saya juga mendokumentasikan catatan teknis dan eksplorasi ngoding di **[devlogfanin.web.id](https://www.devlogfanin.web.id)**.
 
 ---
 
-## 🛠️ Tech Stack
+### 🛠️ Tech Stack
 
-![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
-![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![PostgreSQL](
+#### Frontend & Mobile
+<p>
+  <img src="https://skillicons.dev/icons?i=react,nextjs,tailwind,ts,js,threejs,flutter,dart&theme=dark" />
+</p>
+
+`React` · `Next.js` · `Tailwind CSS` · `TypeScript` · `JavaScript` · `Three.js` · `Flutter` · `Dart`
+
+#### Backend & Databases
+<p>
+  <img src="https://skillicons.dev/icons?i=laravel,php,nodejs,mysql,postgres,firebase&theme=dark" />
+</p>
+
+`Laravel` · `PHP` · `Node.js` · `MySQL` · `PostgreSQL` · `Firebase`
+
+#### Design & Creative Tools
+<p>
+  <img src="https://skillicons.dev/icons?i=figma,unity,git,github,vscode&theme=dark" />
+</p>
+
+`Figma` · `Unity` · `Git` · `GitHub` · `VS Code`
+
+---
+
+### 📊 GitHub Analytics
+
+<p align="center">
+  <img height="165" src="https://github-readme-stats.vercel.app/api?username=afaniwn&show_icons=true&bg_color=4334C8&title_color=C8F902&icon_color=C8F902&text_color=FFFFFF&border_color=111111&include_all_commits=true&count_private=true" />
+  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=afaniwn&layout=compact&bg_color=4334C8&title_color=C8F902&text_color=FFFFFF&border_color=111111&langs_count=8&hide=html,blade" />
+</p>
+
+<p align="center">
+  <img src="https://streak-stats.demolab.com/?user=afaniwn&background=4334C8&border=111111&stroke=6355E0&ring=C8F902&fire=C8F902&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=C8F902&sideLabels=E2E8F0&dates=E2E8F0" />
+</p>
+
+<p align="center">
+  <img src="https://ghchart.rshah.org/7c6ef2/afaniwn" alt="Contribution graph" width="95%" />
+</p>
+
+<div align="center">
+  <img src="https://komarev.com/ghpvc/?username=afaniwn&style=for-the-badge&color=C8F902&labelColor=4334C8" />
+  <img src="https://img.shields.io/github/followers/afaniwn?style=for-the-badge&logo=github&color=C8F902&labelColor=4334C8" />
+</div>
