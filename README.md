@@ -51,10 +51,12 @@ Fokus membangun antarmuka web yang responsif, aplikasi mobile lintas platform, s
 
 ### 📂 Featured Collaborations & Open Source
 
-*Daftar proyek milik orang lain / organisasi yang otomatis diperbarui berdasarkan riwayat kontribusi (PR, Issue, & Commit):*
-
 <!-- AUTO-CONTRIB:START -->
-- Memuat daftar kontribusi otomatis...
+| Project | Deskripsi | Tech | Stars |
+|---|---|---|---|
+| **[delafajarmulia/napak](https://github.com/delafajarmulia/napak)** | Kolaborasi pengembangan proyek | `TypeScript` | ⭐ 1 |
+| **[delafajarmulia/taxpath](https://github.com/delafajarmulia/taxpath)** | Kolaborasi pengembangan proyek | `TypeScript` | ⭐ 1 |
+| **[YHOIKI-TEAM/Yhoiki-landingPage](https://github.com/YHOIKI-TEAM/Yhoiki-landingPage)** | Kolaborasi pengembangan proyek | `TypeScript` | ⭐ 1 |
 <!-- AUTO-CONTRIB:END -->
 
 ---
@@ -62,8 +64,8 @@ Fokus membangun antarmuka web yang responsif, aplikasi mobile lintas platform, s
 ### 📊 GitHub Analytics
 
 <p align="center">
-  <img height="165" src="https://github-readme-stats-sigma-five.vercel.app/api?username=afaniwn&show_icons=true&bg_color=4334C8&title_color=C8F902&icon_color=C8F902&text_color=FFFFFF&border_color=111111&include_all_commits=true&count_private=true" />
-  <img height="165" src="https://github-readme-stats-sigma-five.vercel.app/api/top-langs/?username=afaniwn&layout=compact&bg_color=4334C8&title_color=C8F902&text_color=FFFFFF&border_color=111111&langs_count=8&hide=html,blade" />
+  <!-- Kartu statistik lokal anti-402 yang otomatis di-update GitHub Actions -->
+  <img src="./stats.svg" alt="GitHub Stats" width="100%" />
 </p>
 
 <p align="center">
@@ -75,7 +77,7 @@ Fokus membangun antarmuka web yang responsif, aplikasi mobile lintas platform, s
 </p>
 
 <div align="center">
-  <!-- Tetap pakai username lama agar hitungan views dari awal tidak ter-reset -->
+  <!-- Menggunakan afaninMusfida1 agar hitungan views dari dulu tidak ter-reset -->
   <img src="https://komarev.com/ghpvc/?username=afaninMusfida1&style=for-the-badge&color=C8F902&labelColor=4334C8" />
   <img src="https://img.shields.io/github/followers/afaniwn?style=for-the-badge&logo=github&color=C8F902&labelColor=4334C8" />
 </div>
