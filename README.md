@@ -54,9 +54,8 @@ Fokus membangun antarmuka web yang responsif, aplikasi mobile lintas platform, s
 <!-- AUTO-CONTRIB:START -->
 | Project | Deskripsi | Tech | Stars |
 |---|---|---|---|
-| **[delafajarmulia/napak](https://github.com/delafajarmulia/napak)** | Kolaborasi pengembangan proyek | `TypeScript` | ⭐ 1 |
-| **[delafajarmulia/taxpath](https://github.com/delafajarmulia/taxpath)** | Kolaborasi pengembangan proyek | `TypeScript` | ⭐ 1 |
-| **[YHOIKI-TEAM/Yhoiki-landingPage](https://github.com/YHOIKI-TEAM/Yhoiki-landingPage)** | Kolaborasi pengembangan proyek | `TypeScript` | ⭐ 1 |
+| **[delafjr/api-gugah](https://github.com/delafjr/api-gugah)** | API Gugah is a secure and scalable backend service for a web platform focused on education and reporting related to sexual harassment and violence, supporting safe complaint submissions and accessible learning resources. | `JavaScript` | ⭐ 0 |
+| **[YHOIKI-TEAM/Yhoiki-landingPage](https://github.com/YHOIKI-TEAM/Yhoiki-landingPage)** | Kolaborasi pengembangan proyek | `TypeScript` | ⭐ 0 |
 <!-- AUTO-CONTRIB:END -->
 
 ---
