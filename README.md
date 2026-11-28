@@ -17,7 +17,7 @@
 
 ## 👩‍💻 Tentang Aku
 
-Mahasiswa **Teknik Informatika di Politeknik Negeri Semarang** sekaligus **Co-Founder & CTO di PT Yhoiki Digital Nusantara**. Fokus membangun antarmuka web modern, aplikasi mobile lintas platform, serta pengalaman interaktif berbasis AR/VR.
+Mahasiswa **Teknik Informatika di Politeknik Negeri Semarang** sekaligus **CTO di PT Yhoiki Digital Nusantara**. Fokus membangun antarmuka web modern, aplikasi mobile lintas platform, serta pengalaman interaktif berbasis AR/VR.
 
 - 🔭 **Saat ini:** Mengembangkan aplikasi mobile **Flutter** & ekosistem produk digital di Yhoiki
 - ✍️ **Catatan Ngoding:** Menulis dokumentasi dan eksperimen teknis di **[devlogfanin.web.id](https://www.devlogfanin.web.id)**
