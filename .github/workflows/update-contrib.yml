@@ -1,0 +1,199 @@
+name: Update Profile & Stats
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate stats.svg & update Featured Collaborations
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: afaniwn
+        run: |
+          node -e '
+            const fs = require("fs");
+
+            async function run() {
+              const query = `
+                query($login: String!) {
+                  user(login: $login) {
+                    repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
+                      nodes {
+                        stargazerCount
+                        languages(first: 5, orderBy: {field: SIZE, direction: DESC}) {
+                          edges {
+                            size
+                            node { name color }
+                          }
+                        }
+                      }
+                    }
+                    contributionsCollection {
+                      totalCommitContributions
+                      totalPullRequestContributions
+                      totalIssueContributions
+                      restrictedContributionsCount
+                      commitContributionsByRepository(maxRepositories: 30) {
+                        repository {
+                          nameWithOwner
+                          description
+                          url
+                          stargazerCount
+                          primaryLanguage { name }
+                          owner { login }
+                          isPrivate
+                        }
+                      }
+                      pullRequestContributionsByRepository(maxRepositories: 30) {
+                        repository {
+                          nameWithOwner
+                          description
+                          url
+                          stargazerCount
+                          primaryLanguage { name }
+                          owner { login }
+                          isPrivate
+                        }
+                      }
+                    }
+                    repositoriesContributedTo(first: 30, contributionTypes: [COMMIT, PULL_REQUEST, ISSUE]) {
+                      nodes {
+                        nameWithOwner
+                        description
+                        url
+                        stargazerCount
+                        primaryLanguage { name }
+                        owner { login }
+                        isPrivate
+                      }
+                    }
+                  }
+                }
+              `;
+
+              const res = await fetch("https://api.github.com/graphql", {
+                method: "POST",
+                headers: {
+                  "Authorization": `Bearer ${process.env.GH_TOKEN}`,
+                  "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ query, variables: { login: process.env.USERNAME } })
+              });
+
+              const json = await res.json();
+              const user = json.data.user;
+              const col = user.contributionsCollection;
+
+              // 1. Kumpulkan semua repo eksternal yang dikontribusikan
+              const allRepos = [
+                ...user.repositoriesContributedTo.nodes,
+                ...col.pullRequestContributionsByRepository.map(x => x.repository),
+                ...col.commitContributionsByRepository.map(x => x.repository)
+              ];
+
+              const uniqueExternal = new Map();
+              for (const repo of allRepos) {
+                if (repo && !repo.isPrivate && repo.owner.login.toLowerCase() !== process.env.USERNAME.toLowerCase()) {
+                  uniqueExternal.set(repo.nameWithOwner, repo);
+                }
+              }
+
+              const repos = Array.from(uniqueExternal.values()).slice(0, 8);
+              let tableMd = "| Project | Deskripsi | Tech | Stars |\n|---|---|---|---|\n";
+              for (const r of repos) {
+                const desc = (r.description || "Kolaborasi pengembangan proyek").replace(/\|/g, "-");
+                const lang = r.primaryLanguage ? `\`${r.primaryLanguage.name}\`` : "-";
+                tableMd += `| **[${r.nameWithOwner}](${r.url})** | ${desc} | ${lang} | ⭐ ${r.stargazerCount} |\n`;
+              }
+
+              const readme = fs.readFileSync("README.md", "utf8");
+              const updatedReadme = readme.replace(
+                /<!-- AUTO-CONTRIB:START -->[\s\S]*?<!-- AUTO-CONTRIB:END -->/,
+                `<!-- AUTO-CONTRIB:START -->\n${tableMd.trim()}\n<!-- AUTO-CONTRIB:END -->`
+              );
+              fs.writeFileSync("README.md", updatedReadme);
+
+              // 2. Hitung Statistik & Top Languages untuk stats.svg lokal
+              const totalStars = user.repositories.nodes.reduce((sum, r) => sum + r.stargazerCount, 0);
+              const totalCommits = col.totalCommitContributions + col.restrictedContributionsCount;
+              const totalPRs = col.totalPullRequestContributions;
+              const totalIssues = col.totalIssueContributions;
+
+              const langMap = new Map();
+              for (const repo of user.repositories.nodes) {
+                for (const edge of repo.languages.edges) {
+                  const name = edge.node.name;
+                  if (name === "HTML" || name === "Blade") continue;
+                  const prev = langMap.get(name) || { size: 0, color: edge.node.color || "#C8F902" };
+                  langMap.set(name, { size: prev.size + edge.size, color: prev.color });
+                }
+              }
+
+              const topLangs = Array.from(langMap.entries())
+                .sort((a, b) => b[1].size - a[1].size)
+                .slice(0, 5);
+              const totalLangSize = topLangs.reduce((sum, l) => sum + l[1].size, 0) || 1;
+
+              let langBars = "";
+              topLangs.forEach(([name, data], i) => {
+                const pct = ((data.size / totalLangSize) * 100).toFixed(1);
+                const y = 68 + i * 24;
+                const barWidth = Math.max(12, Math.round((data.size / totalLangSize) * 210));
+                langBars += `
+                  <text x="485" y="${y}" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="12" font-weight="700">${name}</text>
+                  <text x="845" y="${y}" text-anchor="end" fill="#C8F902" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">${pct}%</text>
+                  <rect x="485" y="${y + 5}" width="360" height="7" rx="3.5" fill="#2A1F8F"/>
+                  <rect x="485" y="${y + 5}" width="${barWidth}" height="7" rx="3.5" fill="#C8F902"/>
+                `;
+              });
+
+              const svg = `<svg width="900" height="210" viewBox="0 0 900 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Left Card: GitHub Stats -->
+                <rect x="4" y="4" width="432" height="202" rx="14" fill="#111111"/>
+                <rect x="0" y="0" width="432" height="202" rx="14" fill="#4334C8" stroke="#111111" stroke-width="2.5"/>
+                <text x="24" y="34" fill="#C8F902" font-family="system-ui, sans-serif" font-weight="800" font-size="16">✦ Afanin&apos;s GitHub Stats</text>
+                <line x1="24" y1="46" x2="408" y2="46" stroke="#6355E0" stroke-width="1.2"/>
+
+                <text x="24" y="76" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">★ Total Stars Earned</text>
+                <text x="404" y="76" text-anchor="end" fill="#C8F902" font-family="ui-monospace, monospace" font-size="14" font-weight="800">${totalStars}</text>
+
+                <text x="24" y="106" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">⚡ Total Commits (This Year)</text>
+                <text x="404" y="106" text-anchor="end" fill="#C8F902" font-family="ui-monospace, monospace" font-size="14" font-weight="800">${totalCommits}</text>
+
+                <text x="24" y="136" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">🔀 Total Pull Requests</text>
+                <text x="404" y="136" text-anchor="end" fill="#C8F902" font-family="ui-monospace, monospace" font-size="14" font-weight="800">${totalPRs}</text>
+
+                <text x="24" y="166" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">🛠️ Total Issues &amp; Collab</text>
+                <text x="404" y="166" text-anchor="end" fill="#C8F902" font-family="ui-monospace, monospace" font-size="14" font-weight="800">${totalIssues + repos.length}</text>
+
+                <!-- Right Card: Top Languages -->
+                <rect x="464" y="4" width="432" height="202" rx="14" fill="#111111"/>
+                <rect x="460" y="0" width="432" height="202" rx="14" fill="#4334C8" stroke="#111111" stroke-width="2.5"/>
+                <text x="485" y="34" fill="#C8F902" font-family="system-ui, sans-serif" font-weight="800" font-size="16">✦ Most Used Languages</text>
+                <line x1="485" y1="46" x2="868" y2="46" stroke="#6355E0" stroke-width="1.2"/>
+                ${langBars}
+              </svg>`;
+
+              fs.writeFileSync("stats.svg", svg);
+            }
+
+            run();
+          '
+
+      - name: Commit & Push changes
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add README.md stats.svg
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore: update stats and featured collaborations"
+          git push
