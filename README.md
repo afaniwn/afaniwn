@@ -54,9 +54,9 @@ Fokus membangun antarmuka web yang responsif, aplikasi mobile lintas platform, s
 <!-- AUTO-CONTRIB:START -->
 | Project | Deskripsi | Tech | Stars |
 |---|---|---|---|
-| **[delafjr/api-gugah](https://github.com/delafjr/api-gugah)** | API Gugah is a secure and scalable backend service for a web platform focused on education and reporting related to sexual harassment and violence, supporting safe complaint submissions and accessible learning resources. | `JavaScript` | ⭐ 0 |
 | **[YHOIKI-TEAM/Yhoiki-landingPage](https://github.com/YHOIKI-TEAM/Yhoiki-landingPage)** | Kolaborasi pengembangan proyek | `TypeScript` | ⭐ 0 |
 | **[ANGGALMUIS/iothebat](https://github.com/ANGGALMUIS/iothebat)** | Kolaborasi pengembangan proyek | `Dart` | ⭐ 0 |
+| **[delafjr/api-gugah](https://github.com/delafjr/api-gugah)** | API Gugah is a secure and scalable backend service for a web platform focused on education and reporting related to sexual harassment and violence, supporting safe complaint submissions and accessible learning resources. | `JavaScript` | ⭐ 0 |
 <!-- AUTO-CONTRIB:END -->
 
 ---
